@@ -1,0 +1,15 @@
+[Desktop Entry]
+TryExec=steam
+Type=Service
+X-KDE-ServiceTypes=KonqPopupMenu/Plugin
+MimeType=application/x-desktop;application/x-executable;application/vnd.appimage;application/x-shellscript;application/x-ms-dos-executable;
+Actions=addToSteam
+
+[Desktop Action addToSteam]
+Exec=add-to-steam -ui %u
+Icon=steam
+Name=Add to Steam
+Name[es]=Agregar a Steam
+Name[de]=Zu Steam hinzufügen
+Name[ja]=Steamに追加
+Name[zh]=添加到Steam

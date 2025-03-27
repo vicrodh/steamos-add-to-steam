@@ -1,0 +1,13 @@
+[Desktop Entry]
+TryExec=steam
+Type=Service
+Actions=addToSteam
+
+[Desktop Action addToSteam]
+Exec=add-to-steam -ui %u
+Icon=steam
+Name=Add to Steam
+Name[es]=Agregar a Steam
+Name[de]=Zu Steam hinzufügen
+Name[ja]=Steamに追加
+Name[zh]=添加到Steam
