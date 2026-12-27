@@ -2,7 +2,10 @@
 set -e
 
 add_to_steam() {
-    encodedUrl="steam://addnonsteamgame/$(python3 -c "import urllib.parse; print(urllib.parse.quote(\"$1\", safe=''))")"
+    # The path is passed as an argument, never spliced into the Python source.
+    # -I keeps Python from importing modules from the current directory.
+    encodedPath=$(python3 -I -c 'import os, sys, urllib.parse; print(urllib.parse.quote(os.fsencode(sys.argv[1]), safe=""))' "$1")
+    encodedUrl="steam://addnonsteamgame/$encodedPath"
     touch /tmp/addnonsteamgamefile
     if command -v steam >/dev/null 2>&1; then
         steam "$encodedUrl"
